@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 中转站是什么 · 和官方直连的五个实际差别</title>
+<meta name="description" content="AI 中转站到底替你做了什么：协议转换、出口维护、分组计费、故障切换、日志对账，逐条和官方直连对比，附不该用中转的三种场景。">
+<meta name="keywords" content="ai中转站是什么,ai中转站 原理,ai api 中转 是什么,中转站 和 直连 区别,ai中转站 作用">
+<link rel="canonical" href="https://kuku-momo.github.io/what-is-ai-relay/">
+<link rel="alternate" hreflang="zh-CN" href="https://kuku-momo.github.io/what-is-ai-relay/"><link rel="alternate" hreflang="x-default" href="https://kuku-momo.github.io/what-is-ai-relay/">
+<meta property="og:type" content="article"><meta property="og:title" content="AI 中转站是什么 · 和官方直连的五个实际差别">
+<meta property="og:description" content="AI 中转站到底替你做了什么：协议转换、出口维护、分组计费、故障切换、日志对账，逐条和官方直连对比，附不该用中转的三种场景。"><meta property="og:url" content="https://kuku-momo.github.io/what-is-ai-relay/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'>T</text></svg>">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"AI 中转站是什么：它替你做掉的五件事","description":"AI 中转站到底替你做了什么：协议转换、出口维护、分组计费、故障切换、日志对账，逐条和官方直连对比，附不该用中转的三种场景。","inLanguage":"zh-CN","mainEntityOfPage":"https://kuku-momo.github.io/what-is-ai-relay/","author":{"@type":"Organization","name":"TTapi"},"publisher":{"@context":"https://schema.org","@type":"Organization","name":"TTapi","url":"https://www.tt2066.top"},"datePublished":"2026-12-15","dateModified":"2026-12-15"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TTapi","item":"https://kuku-momo.github.io/"},{"@type":"ListItem","position":2,"name":"AI 中转站是什么","item":"https://kuku-momo.github.io/what-is-ai-relay/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"破甲是什么意思","acceptedAnswer":{"@type":"Answer","text":"指提示词原样透传上游，不被前置过审、摘要或改写，模型的原始能力不被削掉。"}},{"@type":"Question","name":"需要海外信用卡吗","acceptedAnswer":{"@type":"Answer","text":"不需要。注册即开通，按量计费，无最低消费。"}}]}</script>
+<style>:root{--ink:#15202b;--mut:#5a6b7d;--line:#e2e8f0;--bg:#f7f9fc;--acc:#1f6feb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.78 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:840px;margin:0 auto;padding:0 22px 80px}
+header{background:#fff;border-bottom:1px solid var(--line);margin-bottom:28px}
+header .in{max-width:840px;margin:0 auto;padding:14px 22px;display:flex;gap:18px;align-items:center;font-size:14px}
+header a{color:var(--mut);text-decoration:none}header a:hover{color:var(--acc)}
+header .brand{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:30px;line-height:1.35;margin:26px 0 10px}
+h2{font-size:20px;margin:34px 0 10px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;margin:22px 0 6px}
+p,li{color:#2b3a4a}li{margin:5px 0}ul,ol{margin:10px 0 10px 22px}
+.lead{font-size:17px;color:var(--mut);margin-bottom:22px}
+code{background:#eef2f7;border:1px solid #dde5ee;border-radius:5px;padding:1px 6px;font-size:14px}
+pre{background:#0f172a;color:#dbe6f5;padding:14px 16px;border-radius:9px;overflow:auto;font:13.5px/1.65 ui-monospace,Consolas,monospace}
+pre code{background:none;border:0;color:inherit;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:#fff}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef3f9;font-weight:600}
+.cta{display:block;background:var(--acc);color:#fff;text-decoration:none;text-align:center;padding:13px;border-radius:10px;font-weight:600;margin:26px 0}
+.note{background:#fff;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:0 8px 8px 0;padding:12px 16px;margin:18px 0;font-size:15px}
+.related{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:30px 0}
+.related h2{border:0;margin:0 0 8px;padding:0;font-size:16px}
+.related ul{margin:6px 0 0 20px}
+.tags{font-size:13.5px;color:var(--mut);margin-top:26px;line-height:2}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:13.5px;color:var(--mut)}
+a{color:var(--acc)}
+@media(max-width:640px){h1{font-size:24px}h2{font-size:18px}}</style></head><body>
+<header><div class="in"><a class="brand" href="https://kuku-momo.github.io/">TTapi 文档</a>
+<a href="https://ai.tt2066.top" rel="noopener">中转站</a><a href="https://kuku-momo.github.io/pojia-rates/">倍率表</a><a href="https://kuku-momo.github.io/ai-relay/">选型</a></div></header>
+<div class="wrap"><article>
+<h1>AI 中转站是什么：它替你做掉的五件事</h1>
+
+<p class="lead">官方直连要海外网络、海外卡、自己维护出口，一套折腾下来还没开始用。中转站把这五件事接过去，你只剩一个 base_url 和一个 Key。</p>
+
+<h2>它替你做的五件事</h2>
+<table>
+<tr><th>事</th><th>直连要你做</th><th>中转怎么做</th></tr>
+<tr><td>网络出口</td><td>自备代理，出口一跳水请求就断</td><td>服务端维护境外出口，你连境内域名</td></tr>
+<tr><td>协议适配</td><td>不同厂商 SDK 各写一套</td><td>统一成 OpenAI 兼容，换模型只改一个字段</td></tr>
+<tr><td>计费</td><td>每家有各自的卡和账单</td><td>一个账户一种余额，按 token 扣</td></tr>
+<tr><td>故障</td><td>上游挂了你自己发现、自己重试</td><td>同组自动切换，失败返回机器可读的 503</td></tr>
+<tr><td>对账</td><td>几张卡几张账单，对不上</td><td>明细到 Key 和分组一级</td></tr>
+</table>
+
+<h2>它不替你做的三件事</h2>
+<ul>
+<li><strong>不改你的提示词写法</strong>：写得含糊，在哪个渠道都含糊</li>
+<li><strong>不绕过上游自己的限制</strong>：官方拒的内容，中转也拒</li>
+<li><strong>不保证便宜</strong>：低倍率组排队概率高，急活反而更贵</li>
+</ul>
+
+<h2>三种不该用中转的场景</h2>
+<table>
+<tr><th>场景</th><th>为什么</th></tr>
+<tr><td>只用一家且已有海外环境</td><td>多一跳只有坏处，没有适配收益</td></tr>
+<tr><td>要求端到端延迟极低</td><td>多一跳就是多几毫秒，补全类场景能感觉到</td></tr>
+<tr><td>合规要求数据不出境</td><td>中转仍是境外上游，只是入口在境内</td></tr>
+</table>
+
+<h2>真要选，先问四个问题</h2>
+<ol>
+<li>长提示词会不会被前置模型处理</li>
+<li>失败重试会不会悄悄换模型，会不会告知</li>
+<li>限流阈值多少，超了返回什么状态码</li>
+<li>账单明细能不能到分组和 Key 一级</li>
+</ol>
+<p>答得含糊的基本都在做摘要或只有一个池子。完整验收脚本在 <a href="https://kuku-momo.github.io/pojia-relay-compare/">怎么挑破甲中转站</a>。</p>
+
+<h2>接入是什么样</h2>
+<pre><code>export OPENAI_BASE_URL="https://ai.tt2066.top/v1"
+export OPENAI_API_KEY="你的 Key"</code></pre>
+<p>Anthropic 协议的客户端去掉 <code>/v1</code>。两套路径不通用，抄错就是 404。</p>
+
+<h2>常见问题</h2>
+<h3>中转会看到我的内容吗</h3>
+<p>会经过，日志记时间、IP、token 数和状态码。敏感数据别直接贴。</p>
+<h3>和自建代理有什么区别</h3>
+<p>自建只解决网络，协议、计费、切换还是你自己。中转把后三件也接过去了。</p>
+<h3>会不会突然跑路</h3>
+<p>按量充值、先小额跑，别一次充大额。用能导出明细的。</p>
+
+<p><a class="cta" href="https://ai.tt2066.top" rel="noopener">打开破甲中转站 · 注册即开通</a></p>
+<div class="tags">#ai中转站是什么 #ai中转站 原理 #ai api 中转 是什么 #中转站 和 直连 区别 #ai中转站 作用</div>
+</article>
+<div class="related"><h2>相关页面</h2><ul>
+<li><a href="https://kuku-momo.github.io/ai-relay/">API 中转站怎么选</a></li>
+<li><a href="https://kuku-momo.github.io/ttapi/">破甲中转站总览</a></li>
+<li><a href="https://kuku-momo.github.io/claude-pojia/">claude 破甲接入</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-relay-compare/">破甲中转站怎么选（验收标准）</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-models/">无审 / 满血 / 专线三条线</a></li>
+<li><a href="https://kuku-momo.github.io/pojia-rates/">分组倍率总表（43 组）</a></li>
+</ul></div>
+<footer><p>官网 <a href="https://www.tt2066.top" rel="noopener">tt2066.top</a> · 模型站 <a href="https://ai.tt2066.top" rel="noopener">ai.tt2066.top</a> · 更新于 2026-12-15</p>
+<p>TG 通知 <a href="https://t.me/jisou52" rel="noopener">@jisou52</a> · 群组 <a href="https://t.me/ttpojia" rel="noopener">@ttpojia</a></p></footer>
+</div></body></html>
